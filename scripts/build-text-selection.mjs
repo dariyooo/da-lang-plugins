@@ -353,6 +353,7 @@ window.addEventListener('focus', () => {
 // pointerup fires for mouse, touch, and pen with client coordinates — unlike
 // click, which the embedded webview may not deliver.
 document.addEventListener('pointerup', (e) => {
+  if (!e.isPrimary) return;
   if (typeof da !== 'undefined') da.log('debug', 'input', 'pointerup received');
   _scanAt(e.clientX, e.clientY, e.pointerType === 'mouse' ? 'mouseClick' : 'tap', _modifiersOf(e));
 }, { passive: true });
