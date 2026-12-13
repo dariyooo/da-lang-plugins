@@ -321,7 +321,7 @@ function _languageOf(source) {
 
 // ── mouse ─────────────────────────────────────────────────────────────────────
 // Hover scans run at most once per frame; the app applies the scan delay.
-let _lastX = 0, _lastY = 0;
+let _lastX = null, _lastY = null;
 let _hoverModifiers = [];
 let _hoverFrame = 0;
 let _loggedMove = false;
@@ -350,6 +350,7 @@ document.addEventListener('mousemove', (e) => {
 // Leaving the page tells the app to drop a pending hover lookup.
 function _pointerLeft() {
   _cancelHoverFrame();
+  _lastX = _lastY = null;
   _lastReported = null;
   if (typeof da !== 'undefined') da.emit('pointerLeft', null);
 }
@@ -358,19 +359,27 @@ document.addEventListener('mouseout', (e) => {
   if (e.relatedTarget === null) _pointerLeft();
 }, { passive: true });
 document.addEventListener('pointercancel', _pointerLeft, { passive: true });
-document.addEventListener('pointerdown', _cancelHoverFrame, { passive: true });
+document.addEventListener('pointerdown', (e) => {
+  _cancelHoverFrame();
+  if (e.pointerType !== 'mouse') _lastX = _lastY = null;
+}, { passive: true });
 
 // ── scan without mouse move ───────────────────────────────────────────────────
 // Re-scan at the last known pointer position when the page regains focus so the
 // user doesn't need to wiggle the mouse after switching tabs or closing a popup.
 // Focus events carry no key state, so these report no modifiers.
+function _scanAtLastPosition() {
+  if (_lastX === null) return;
+  _scanAt(_lastX, _lastY, 'hover', []);
+}
+
 document.addEventListener('visibilitychange', () => {
   if (!_s.scanWithoutMouseMove) return;
-  if (document.visibilityState === 'visible') _scanAt(_lastX, _lastY, 'hover', []);
+  if (document.visibilityState === 'visible') _scanAtLastPosition();
 });
 
 window.addEventListener('focus', () => {
-  if (_s.scanWithoutMouseMove) _scanAt(_lastX, _lastY, 'hover', []);
+  if (_s.scanWithoutMouseMove) _scanAtLastPosition();
 });
 
 // ── touch ─────────────────────────────────────────────────────────────────────
