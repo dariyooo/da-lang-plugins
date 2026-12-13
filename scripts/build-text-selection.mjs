@@ -247,6 +247,14 @@ function _scanAtImpl(x, y, trigger, modifiers, skipSameWord, pointerType) {
     normalizeCssZoom: _s.normalizeCssZoom,
   });
   if (!source) return;
+  try {
+    _reportSource(source, trigger, modifiers, skipSameWord, pointerType);
+  } finally {
+    source.cleanup();
+  }
+}
+
+function _reportSource(source, trigger, modifiers, skipSameWord, pointerType) {
   if (pointerType === 'touch' && !_isTouchScannable(source)) return;
   if (
     skipSameWord &&
