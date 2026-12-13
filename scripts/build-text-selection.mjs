@@ -103,9 +103,11 @@ async function fetchYomitanSource(tag) {
 function entrySource(srcDir) {
   const gen = join(srcDir, 'dom', 'text-source-generator.js').replace(/\\/g, '/');
   const scanner = join(srcDir, 'dom', 'dom-text-scanner.js').replace(/\\/g, '/');
+  const offsets = join(__dirname, 'text-selection-offsets.mjs').replace(/\\/g, '/');
   return `
 import { TextSourceGenerator } from '${gen}';
 import { DOMTextScanner } from '${scanner}';
+import { codePointLength } from '${offsets}';
 
 // ── plugin settings (DOM scan mechanics; kept in sync with plugin.dapm) ───────
 let _s = {
@@ -157,7 +159,9 @@ if (typeof da !== 'undefined') {
     if (!_s.selectText || !source || !source.clone || end <= 0) return false;
     try {
       const narrowed = source.clone();
-      if (narrowed.setEndOffset) narrowed.setEndOffset(end, false, _s.layoutAwareScan);
+      if (narrowed.setEndOffset) {
+        narrowed.setEndOffset(codePointLength(source.text(), end), false, _s.layoutAwareScan);
+      }
       if (narrowed.select) narrowed.select();
       _highlighted = narrowed;
       return true;
