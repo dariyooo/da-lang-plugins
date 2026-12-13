@@ -244,6 +244,7 @@ function _scanAtImpl(x, y, trigger, modifiers, skipSameWord, pointerType) {
   const source = _generator.getRangeFromPoint(ax, ay, {
     forceOffset: false,
     allowExtensionUrl: false,
+    deepContentScan: _s.deepDomScan,
     normalizeCssZoom: _s.normalizeCssZoom,
   });
   if (!source) return;
