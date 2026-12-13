@@ -103,10 +103,12 @@ async function fetchYomitanSource(tag) {
 function entrySource(srcDir) {
   const gen = join(srcDir, 'dom', 'text-source-generator.js').replace(/\\/g, '/');
   const scanner = join(srcDir, 'dom', 'dom-text-scanner.js').replace(/\\/g, '/');
+  const element = join(srcDir, 'dom', 'text-source-element.js').replace(/\\/g, '/');
   const offsets = join(__dirname, 'text-selection-offsets.mjs').replace(/\\/g, '/');
   return `
 import { TextSourceGenerator } from '${gen}';
 import { DOMTextScanner } from '${scanner}';
+import { TextSourceElement } from '${element}';
 import { codePointLength } from '${offsets}';
 
 // ── plugin settings (DOM scan mechanics; kept in sync with plugin.dapm) ───────
@@ -216,16 +218,28 @@ function _extractSentence(source, extent) {
   }
 }
 
+// A touch scans neither the alt text of an image, button or select, nor an
+// input's text unless the touch landed on its caret, as Yomitan does.
+function _isTouchScannable(source) {
+  if (source instanceof TextSourceElement) return false;
+  const { imposterSourceElement, rangeStartOffset } = source;
+  if (imposterSourceElement instanceof HTMLTextAreaElement || imposterSourceElement instanceof HTMLInputElement) {
+    return imposterSourceElement === document.activeElement &&
+      imposterSourceElement.selectionStart === rangeStartOffset;
+  }
+  return true;
+}
+
 // ── core scan ────────────────────────────────────────────────────────────────
-function _scanAt(x, y, trigger, modifiers, skipSameWord = false) {
+function _scanAt(x, y, trigger, modifiers, skipSameWord = false, pointerType = 'mouse') {
   try {
-    _scanAtImpl(x, y, trigger, modifiers, skipSameWord);
+    _scanAtImpl(x, y, trigger, modifiers, skipSameWord, pointerType);
   } catch (e) {
     if (typeof da !== 'undefined') da.log('error', 'text-selection', String(e));
   }
 }
 
-function _scanAtImpl(x, y, trigger, modifiers, skipSameWord) {
+function _scanAtImpl(x, y, trigger, modifiers, skipSameWord, pointerType) {
   const { x: ax, y: ay } = _adjustCoords(x, y);
   const source = _generator.getRangeFromPoint(ax, ay, {
     forceOffset: false,
@@ -233,6 +247,7 @@ function _scanAtImpl(x, y, trigger, modifiers, skipSameWord) {
     normalizeCssZoom: _s.normalizeCssZoom,
   });
   if (!source) return;
+  if (pointerType === 'touch' && !_isTouchScannable(source)) return;
   if (
     skipSameWord &&
     _lastReported &&
@@ -355,7 +370,7 @@ window.addEventListener('focus', () => {
 document.addEventListener('pointerup', (e) => {
   if (!e.isPrimary) return;
   if (typeof da !== 'undefined') da.log('debug', 'input', 'pointerup received');
-  _scanAt(e.clientX, e.clientY, e.pointerType === 'mouse' ? 'mouseClick' : 'tap', _modifiersOf(e));
+  _scanAt(e.clientX, e.clientY, e.pointerType === 'mouse' ? 'mouseClick' : 'tap', _modifiersOf(e), false, e.pointerType);
 }, { passive: true });
 `.trimStart();
 }
