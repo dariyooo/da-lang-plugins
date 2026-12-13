@@ -104,11 +104,19 @@ function entrySource(srcDir) {
   const gen = join(srcDir, 'dom', 'text-source-generator.js').replace(/\\/g, '/');
   const scanner = join(srcDir, 'dom', 'dom-text-scanner.js').replace(/\\/g, '/');
   const element = join(srcDir, 'dom', 'text-source-element.js').replace(/\\/g, '/');
+  const japanese = join(srcDir, 'language', 'ja', 'japanese.js').replace(/\\/g, '/');
+  const chinese = join(srcDir, 'language', 'zh', 'chinese.js').replace(/\\/g, '/');
+  const korean = join(srcDir, 'language', 'ko', 'korean.js').replace(/\\/g, '/');
+  const jck = join(__dirname, 'text-selection-jck.mjs').replace(/\\/g, '/');
   const offsets = join(__dirname, 'text-selection-offsets.mjs').replace(/\\/g, '/');
   return `
 import { TextSourceGenerator } from '${gen}';
 import { DOMTextScanner } from '${scanner}';
 import { TextSourceElement } from '${element}';
+import { isCodePointJapanese } from '${japanese}';
+import { isCodePointChinese } from '${chinese}';
+import { isCodePointKorean } from '${korean}';
+import { jckOnlyText } from '${jck}';
 import { codePointLength } from '${offsets}';
 
 // ── plugin settings (DOM scan mechanics; kept in sync with plugin.dapm) ───────
@@ -194,6 +202,26 @@ function _modifiersOf(e) {
   ].filter(Boolean);
 }
 
+// The app's language (ISO 639-1, or 639-3 where there is no 639-1), asked once
+// and kept; null until the app has answered.
+let _language = null;
+let _languageRequested = false;
+
+function _ensureLanguage() {
+  if (_languageRequested || typeof da === 'undefined') return;
+  _languageRequested = true;
+  da.host.language.code().then((iso) => {
+    _language = iso.iso639_1 || iso.iso639_3;
+  }).catch((e) => {
+    da.log('warn', 'text-selection', 'language unavailable: ' + String(e));
+  });
+}
+
+function _isJck(codePoint) {
+  return isCodePointJapanese(codePoint) || isCodePointChinese(codePoint) ||
+    isCodePointKorean(codePoint);
+}
+
 // ── coordinate adjustment for CSS zoom ───────────────────────────────────────
 function _adjustCoords(x, y) {
   if (!_s.normalizeCssZoom) return { x, y };
@@ -272,12 +300,24 @@ function _reportSource(source, trigger, modifiers, skipSameWord, pointerType) {
     } catch (_) {}
   }
 
+  _ensureLanguage();
+  if (_language !== null) {
+    const cut = jckOnlyText(source.text(), _language, _isJck);
+    if (!cut) return;
+    if (cut.length < source.text().length) {
+      try {
+        source.setEndOffset(Array.from(cut).length, false, _s.layoutAwareScan);
+      } catch (_) {}
+    }
+  }
+
   const text = source.text();
   if (typeof da !== 'undefined') da.log('debug', 'scan', 'text: ' + JSON.stringify(text));
   if (!text || !text.trim()) return;
 
-  // alphanumeric filter: skip if text has no CJK characters and setting is off
-  if (!_s.alphanumeric && !/[\\u3000-\\u9fff\\uf900-\\ufaff\\u{20000}-\\u{2a6df}]/u.test(text)) return;
+  // Until the app's language is known, skip text with no CJK characters unless
+  // the setting allows it.
+  if (_language === null && !_s.alphanumeric && !/[\\u3000-\\u9fff\\uf900-\\ufaff\\u{20000}-\\u{2a6df}]/u.test(text)) return;
 
   _lastReported = source;
   _lastReportedModifiers = modifiers.join();

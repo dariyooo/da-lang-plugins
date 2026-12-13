@@ -4,7 +4,9 @@
   "version": "0.2.1-yomitan.26.10.22.0",
   "runtime": "webview",
   "family": "browserPlugin",
-  "needs": {},
+  "needs": {
+    "language": 1
+  },
   "kind": "textSelection",
   "description": "Detects the word under the cursor and emits it via da.emit('selection'). Uses Yomitan's DOMTextScanner for accurate CJK boundary detection.",
   "author": "DaLang",

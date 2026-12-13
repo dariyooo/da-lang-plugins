@@ -10,7 +10,9 @@
       "version": "0.2.1-yomitan.26.10.22.0",
       "runtime": "webview",
       "family": "browserPlugin",
-      "needs": {},
+      "needs": {
+        "language": 1
+      },
       "kind": "textSelection",
       "description": "Yomitan-based text selection — dom-text-scanner / text-source-* / string-util bundled by CI.",
       "author": "DaLang",
