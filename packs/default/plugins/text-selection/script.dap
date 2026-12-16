@@ -3,7 +3,7 @@
   var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
   var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
-  // ../../../../../tmp/yomitan-26.10.22.0/yomitan-26.10.22.0/ext/js/core/event-dispatcher.js
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/core/event-dispatcher.js
   var EventDispatcher = class {
     /**
      * Creates a new instance.
@@ -78,7 +78,7 @@
     }
   };
 
-  // ../../../../../tmp/yomitan-26.10.22.0/yomitan-26.10.22.0/ext/js/core/extension-error.js
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/core/extension-error.js
   var ExtensionError = class _ExtensionError extends Error {
     /**
      * @param {string} message
@@ -148,7 +148,7 @@
     }
   };
 
-  // ../../../../../tmp/yomitan-26.10.22.0/yomitan-26.10.22.0/ext/js/core/log.js
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/core/log.js
   var Logger = class extends EventDispatcher {
     constructor() {
       super();
@@ -257,9 +257,9 @@ Issues can be reported at ${this._issueUrl}`;
   };
   var log = new Logger();
 
-  // ../../../../../tmp/yomitan-26.10.22.0/yomitan-26.10.22.0/ext/js/dom/document-util.js
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/dom/document-util.js
   var cssZoomSupported = null;
-  var FIREFOX_RECT_EXCLUDED_LANGUAGES = /* @__PURE__ */ new Set(["th"]);
+  var FIREFOX_RECT_EXCLUDED_LANGUAGES = /* @__PURE__ */ new Set(["th", "lo"]);
   function computeZoomScale(node) {
     if (cssZoomSupported === null) {
       cssZoomSupported = computeCssZoomSupported();
@@ -399,7 +399,7 @@ Issues can be reported at ${this._issueUrl}`;
     return typeof style === "object" && style !== null && typeof style.zoom === "string";
   }
 
-  // ../../../../../tmp/yomitan-26.10.22.0/yomitan-26.10.22.0/ext/js/data/string-util.js
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/data/string-util.js
   function readCodePointsForward(text, position, count) {
     const textLength = text.length;
     let result = "";
@@ -446,7 +446,7 @@ Issues can be reported at ${this._issueUrl}`;
     return result;
   }
 
-  // ../../../../../tmp/yomitan-26.10.22.0/yomitan-26.10.22.0/ext/js/dom/dom-text-scanner.js
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/dom/dom-text-scanner.js
   var _DOMTextScanner = class _DOMTextScanner {
     /**
      * Creates a new instance of a DOMTextScanner.
@@ -1007,7 +1007,7 @@ Issues can be reported at ${this._issueUrl}`;
   __publicField(_DOMTextScanner, "WORD_DELIMITER_REGEX", /[^\w\p{L}\p{N}]/u);
   var DOMTextScanner = _DOMTextScanner;
 
-  // ../../../../../tmp/yomitan-26.10.22.0/yomitan-26.10.22.0/ext/js/dom/text-source-element.js
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/dom/text-source-element.js
   var TextSourceElement = class _TextSourceElement {
     /**
      * Creates a new instance of the class.
@@ -1219,12 +1219,12 @@ Issues can be reported at ${this._issueUrl}`;
     }
   };
 
-  // ../../../../../tmp/yomitan-26.10.22.0/yomitan-26.10.22.0/ext/js/core/to-error.js
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/core/to-error.js
   function toError(value) {
     return value instanceof Error ? value : new Error(`${value}`);
   }
 
-  // ../../../../../tmp/yomitan-26.10.22.0/yomitan-26.10.22.0/ext/js/dom/text-source-range.js
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/dom/text-source-range.js
   var TextSourceRange = class _TextSourceRange {
     /**
      * Creates a new instance of the class.
@@ -1495,7 +1495,7 @@ Issues can be reported at ${this._issueUrl}`;
     }
   };
 
-  // ../../../../../tmp/yomitan-26.10.22.0/yomitan-26.10.22.0/ext/js/dom/text-source-generator.js
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/dom/text-source-generator.js
   var TextSourceGenerator = class {
     constructor() {
       this._transparentColorPattern = /rgba\s*\([^)]*,\s*0(?:\.0+)?\s*\)/;
@@ -2125,6 +2125,168 @@ Issues can be reported at ${this._issueUrl}`;
     }
   };
 
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/language/CJK-util.js
+  var CJK_UNIFIED_IDEOGRAPHS_RANGE = [19968, 40959];
+  var CJK_UNIFIED_IDEOGRAPHS_EXTENSION_A_RANGE = [13312, 19903];
+  var CJK_UNIFIED_IDEOGRAPHS_EXTENSION_B_RANGE = [131072, 173791];
+  var CJK_UNIFIED_IDEOGRAPHS_EXTENSION_C_RANGE = [173824, 177983];
+  var CJK_UNIFIED_IDEOGRAPHS_EXTENSION_D_RANGE = [177984, 178207];
+  var CJK_UNIFIED_IDEOGRAPHS_EXTENSION_E_RANGE = [178208, 183983];
+  var CJK_UNIFIED_IDEOGRAPHS_EXTENSION_F_RANGE = [183984, 191471];
+  var CJK_UNIFIED_IDEOGRAPHS_EXTENSION_G_RANGE = [196608, 201551];
+  var CJK_UNIFIED_IDEOGRAPHS_EXTENSION_H_RANGE = [201552, 205743];
+  var CJK_UNIFIED_IDEOGRAPHS_EXTENSION_I_RANGE = [191472, 192095];
+  var CJK_UNIFIED_IDEOGRAPHS_EXTENSION_J_RANGE = [205744, 210047];
+  var CJK_COMPATIBILITY_IDEOGRAPHS_RANGE = [63744, 64255];
+  var CJK_COMPATIBILITY_IDEOGRAPHS_SUPPLEMENT_RANGE = [194560, 195103];
+  var CJK_IDEOGRAPH_RANGES = [
+    CJK_UNIFIED_IDEOGRAPHS_RANGE,
+    CJK_UNIFIED_IDEOGRAPHS_EXTENSION_A_RANGE,
+    CJK_UNIFIED_IDEOGRAPHS_EXTENSION_B_RANGE,
+    CJK_UNIFIED_IDEOGRAPHS_EXTENSION_C_RANGE,
+    CJK_UNIFIED_IDEOGRAPHS_EXTENSION_D_RANGE,
+    CJK_UNIFIED_IDEOGRAPHS_EXTENSION_E_RANGE,
+    CJK_UNIFIED_IDEOGRAPHS_EXTENSION_F_RANGE,
+    CJK_UNIFIED_IDEOGRAPHS_EXTENSION_G_RANGE,
+    CJK_UNIFIED_IDEOGRAPHS_EXTENSION_H_RANGE,
+    CJK_UNIFIED_IDEOGRAPHS_EXTENSION_I_RANGE,
+    CJK_UNIFIED_IDEOGRAPHS_EXTENSION_J_RANGE,
+    CJK_COMPATIBILITY_IDEOGRAPHS_RANGE,
+    CJK_COMPATIBILITY_IDEOGRAPHS_SUPPLEMENT_RANGE
+  ];
+  var FULLWIDTH_CHARACTER_RANGES = [
+    [65296, 65305],
+    // Fullwidth numbers
+    [65313, 65338],
+    // Fullwidth upper case Latin letters
+    [65345, 65370],
+    // Fullwidth lower case Latin letters
+    [65281, 65295],
+    // Fullwidth punctuation 1
+    [65306, 65311],
+    // Fullwidth punctuation 2
+    [65339, 65343],
+    // Fullwidth punctuation 3
+    [65371, 65376],
+    // Fullwidth punctuation 4
+    [65504, 65518]
+    // Currency markers
+  ];
+  var CJK_PUNCTUATION_RANGE = [12288, 12351];
+  function isCodePointInRanges(codePoint, ranges) {
+    for (const [min, max] of ranges) {
+      if (codePoint >= min && codePoint <= max) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/language/ja/japanese.js
+  var HIRAGANA_RANGE = [12352, 12447];
+  var KATAKANA_RANGE = [12448, 12543];
+  var JAPANESE_RANGES = [
+    HIRAGANA_RANGE,
+    KATAKANA_RANGE,
+    ...CJK_IDEOGRAPH_RANGES,
+    [65382, 65439],
+    // Halfwidth katakana
+    [12539, 12540],
+    // Katakana punctuation
+    [65377, 65381],
+    // Kana punctuation
+    CJK_PUNCTUATION_RANGE,
+    ...FULLWIDTH_CHARACTER_RANGES
+  ];
+  var SMALL_KANA_SET = new Set("\u3041\u3043\u3045\u3047\u3049\u3083\u3085\u3087\u308E\u30A1\u30A3\u30A5\u30A7\u30A9\u30E3\u30E5\u30E7\u30EE");
+  var VOWEL_TO_KANA_MAPPING = /* @__PURE__ */ new Map([
+    ["a", "\u3041\u3042\u304B\u304C\u3055\u3056\u305F\u3060\u306A\u306F\u3070\u3071\u307E\u3083\u3084\u3089\u308E\u308F\u30F5\u30A1\u30A2\u30AB\u30AC\u30B5\u30B6\u30BF\u30C0\u30CA\u30CF\u30D0\u30D1\u30DE\u30E3\u30E4\u30E9\u30EE\u30EF\u30F5\u30F7"],
+    ["i", "\u3043\u3044\u304D\u304E\u3057\u3058\u3061\u3062\u306B\u3072\u3073\u3074\u307F\u308A\u3090\u30A3\u30A4\u30AD\u30AE\u30B7\u30B8\u30C1\u30C2\u30CB\u30D2\u30D3\u30D4\u30DF\u30EA\u30F0\u30F8"],
+    ["u", "\u3045\u3046\u304F\u3050\u3059\u305A\u3063\u3064\u3065\u306C\u3075\u3076\u3077\u3080\u3085\u3086\u308B\u30A5\u30A6\u30AF\u30B0\u30B9\u30BA\u30C3\u30C4\u30C5\u30CC\u30D5\u30D6\u30D7\u30E0\u30E5\u30E6\u30EB\u30F4"],
+    ["e", "\u3047\u3048\u3051\u3052\u305B\u305C\u3066\u3067\u306D\u3078\u3079\u307A\u3081\u308C\u3091\u30F6\u30A7\u30A8\u30B1\u30B2\u30BB\u30BC\u30C6\u30C7\u30CD\u30D8\u30D9\u30DA\u30E1\u30EC\u30F1\u30F6\u30F9"],
+    ["o", "\u3049\u304A\u3053\u3054\u305D\u305E\u3068\u3069\u306E\u307B\u307C\u307D\u3082\u3087\u3088\u308D\u3092\u30A9\u30AA\u30B3\u30B4\u30BD\u30BE\u30C8\u30C9\u30CE\u30DB\u30DC\u30DD\u30E2\u30E7\u30E8\u30ED\u30F2\u30FA"],
+    ["", "\u306E\u30CE"]
+  ]);
+  var KANA_TO_VOWEL_MAPPING = /* @__PURE__ */ new Map();
+  for (const [vowel, characters] of VOWEL_TO_KANA_MAPPING) {
+    for (const character of characters) {
+      KANA_TO_VOWEL_MAPPING.set(character, vowel);
+    }
+  }
+  var kana = "\u3046\u3094-\u304B\u304C-\u304D\u304E-\u304F\u3050-\u3051\u3052-\u3053\u3054-\u3055\u3056-\u3057\u3058-\u3059\u305A-\u305B\u305C-\u305D\u305E-\u305F\u3060-\u3061\u3062-\u3064\u3065-\u3066\u3067-\u3068\u3069-\u306F\u3070\u3071\u3072\u3073\u3074\u3075\u3076\u3077\u3078\u3079\u307A\u307B\u307C\u307D\u30EF\u30F7-\u30F0\u30F8-\u30A6\u30F4-\u30F1\u30F9-\u30F2\u30FA-\u30AB\u30AC-\u30AD\u30AE-\u30AF\u30B0-\u30B1\u30B2-\u30B3\u30B4-\u30B5\u30B6-\u30B7\u30B8-\u30B9\u30BA-\u30BB\u30BC-\u30BD\u30BE-\u30BF\u30C0-\u30C1\u30C2-\u30C4\u30C5-\u30C6\u30C7-\u30C8\u30C9-\u30CF\u30D0\u30D1\u30D2\u30D3\u30D4\u30D5\u30D6\u30D7\u30D8\u30D9\u30DA\u30DB\u30DC\u30DD";
+  var DIACRITIC_MAPPING = /* @__PURE__ */ new Map();
+  for (let i = 0, ii = kana.length; i < ii; i += 3) {
+    const character = kana[i];
+    const dakuten = kana[i + 1];
+    const handakuten = kana[i + 2];
+    DIACRITIC_MAPPING.set(dakuten, { character, type: "dakuten" });
+    if (handakuten !== "-") {
+      DIACRITIC_MAPPING.set(handakuten, { character, type: "handakuten" });
+    }
+  }
+  function isCodePointJapanese(codePoint) {
+    return isCodePointInRanges(codePoint, JAPANESE_RANGES);
+  }
+
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/language/zh/chinese.js
+  var BOPOMOFO_RANGE = [12544, 12591];
+  var BOPOMOFO_EXTENDED_RANGE = [12704, 12735];
+  var IDEOGRAPHIC_SYMBOLS_AND_PUNCTUATION_RANGE = [94176, 94207];
+  var SMALL_FORM_RANGE = [65104, 65135];
+  var VERTICAL_FORM_RANGE = [65040, 65055];
+  var CHINESE_RANGES = [
+    ...CJK_IDEOGRAPH_RANGES,
+    CJK_PUNCTUATION_RANGE,
+    ...FULLWIDTH_CHARACTER_RANGES,
+    BOPOMOFO_RANGE,
+    BOPOMOFO_EXTENDED_RANGE,
+    IDEOGRAPHIC_SYMBOLS_AND_PUNCTUATION_RANGE,
+    SMALL_FORM_RANGE,
+    VERTICAL_FORM_RANGE
+  ];
+  function isCodePointChinese(codePoint) {
+    return isCodePointInRanges(codePoint, CHINESE_RANGES);
+  }
+
+  // ../../../../../tmp/yomitan-26.11.25.0/yomitan-26.11.25.0/ext/js/language/ko/korean.js
+  var HANGUL_JAMO_RANGE = [4352, 4607];
+  var HANGUL_COMPATIBILITY_JAMO_RANGE = [12592, 12687];
+  var HANGUL_SYLLABLES_RANGE = [44032, 55215];
+  var HANGUL_JAMO_EXTENDED_A_RANGE = [43360, 43391];
+  var HANGUL_JAMO_EXTENDED_B_RANGE = [55216, 55295];
+  var HANGUL_JAMO_HALF_WIDTH_RANGE = [65440, 65503];
+  var KOREAN_RANGES = [
+    ...CJK_IDEOGRAPH_RANGES,
+    CJK_PUNCTUATION_RANGE,
+    ...FULLWIDTH_CHARACTER_RANGES,
+    HANGUL_JAMO_RANGE,
+    HANGUL_COMPATIBILITY_JAMO_RANGE,
+    HANGUL_SYLLABLES_RANGE,
+    HANGUL_JAMO_EXTENDED_A_RANGE,
+    HANGUL_JAMO_EXTENDED_B_RANGE,
+    HANGUL_JAMO_HALF_WIDTH_RANGE
+  ];
+  function isCodePointKorean(codePoint) {
+    return isCodePointInRanges(codePoint, KOREAN_RANGES);
+  }
+
+  // scripts/text-selection-jck.mjs
+  var jckLanguages = ["ja", "zh", "yue", "ko"];
+  function jckOnlyText(text, language, isJck) {
+    if (!jckLanguages.includes(language)) return text;
+    let length = 0;
+    for (const c of text) {
+      if (!isJck(c.codePointAt(0))) return text.substring(0, length);
+      length += c.length;
+    }
+    return text;
+  }
+
+  // scripts/text-selection-offsets.mjs
+  function codePointLength(text, end) {
+    return Array.from(text.slice(0, end)).length;
+  }
+
   // ../../../../../tmp/text-selection-entry.mjs
   var _s = {
     layoutAwareScan: true,
@@ -2159,7 +2321,9 @@ Issues can be reported at ${this._issueUrl}`;
       if (!_s.selectText || !source || !source.clone || end <= 0) return false;
       try {
         const narrowed = source.clone();
-        if (narrowed.setEndOffset) narrowed.setEndOffset(end, false, _s.layoutAwareScan);
+        if (narrowed.setEndOffset) {
+          narrowed.setEndOffset(codePointLength(source.text(), end), false, _s.layoutAwareScan);
+        }
         if (narrowed.select) narrowed.select();
         _highlighted = narrowed;
         return true;
@@ -2185,6 +2349,20 @@ Issues can be reported at ${this._issueUrl}`;
       e.metaKey && "meta"
     ].filter(Boolean);
   }
+  var _language = null;
+  var _languageRequested = false;
+  function _ensureLanguage() {
+    if (_languageRequested || typeof da === "undefined") return;
+    _languageRequested = true;
+    da.host.language.code().then((iso) => {
+      _language = iso.iso639_1 || iso.iso639_3;
+    }).catch((e) => {
+      da.log("warn", "text-selection", "language unavailable: " + String(e));
+    });
+  }
+  function _isJck(codePoint) {
+    return isCodePointJapanese(codePoint) || isCodePointChinese(codePoint) || isCodePointKorean(codePoint);
+  }
   function _adjustCoords(x, y) {
     if (!_s.normalizeCssZoom) return { x, y };
     const zoom = parseFloat(document.documentElement.style.zoom) || 1;
@@ -2205,21 +2383,38 @@ Issues can be reported at ${this._issueUrl}`;
       return empty;
     }
   }
-  function _scanAt(x, y, trigger, modifiers, skipSameWord = false) {
+  function _isTouchScannable(source) {
+    if (source instanceof TextSourceElement) return false;
+    const { imposterSourceElement, rangeStartOffset } = source;
+    if (imposterSourceElement instanceof HTMLTextAreaElement || imposterSourceElement instanceof HTMLInputElement) {
+      return imposterSourceElement === document.activeElement && imposterSourceElement.selectionStart === rangeStartOffset;
+    }
+    return true;
+  }
+  function _scanAt(x, y, trigger, modifiers, skipSameWord = false, pointerType = "mouse") {
     try {
-      _scanAtImpl(x, y, trigger, modifiers, skipSameWord);
+      _scanAtImpl(x, y, trigger, modifiers, skipSameWord, pointerType);
     } catch (e) {
       if (typeof da !== "undefined") da.log("error", "text-selection", String(e));
     }
   }
-  function _scanAtImpl(x, y, trigger, modifiers, skipSameWord) {
+  function _scanAtImpl(x, y, trigger, modifiers, skipSameWord, pointerType) {
     const { x: ax, y: ay } = _adjustCoords(x, y);
     const source = _generator.getRangeFromPoint(ax, ay, {
       forceOffset: false,
       allowExtensionUrl: false,
+      deepContentScan: _s.deepDomScan,
       normalizeCssZoom: _s.normalizeCssZoom
     });
     if (!source) return;
+    try {
+      _reportSource(source, trigger, modifiers, skipSameWord, pointerType);
+    } finally {
+      source.cleanup();
+    }
+  }
+  function _reportSource(source, trigger, modifiers, skipSameWord, pointerType) {
+    if (pointerType === "touch" && !_isTouchScannable(source)) return;
     if (skipSameWord && _lastReported && _lastReported.hasSameStart(source) && _lastReportedModifiers === modifiers.join()) return;
     if (source.setEndOffset) {
       try {
@@ -2227,10 +2422,21 @@ Issues can be reported at ${this._issueUrl}`;
       } catch (_) {
       }
     }
+    _ensureLanguage();
+    if (_language !== null) {
+      const cut = jckOnlyText(source.text(), _language, _isJck);
+      if (!cut) return;
+      if (cut.length < source.text().length) {
+        try {
+          source.setEndOffset(Array.from(cut).length, false, _s.layoutAwareScan);
+        } catch (_) {
+        }
+      }
+    }
     const text = source.text();
     if (typeof da !== "undefined") da.log("debug", "scan", "text: " + JSON.stringify(text));
     if (!text || !text.trim()) return;
-    if (!_s.alphanumeric && !/[\u3000-\u9fff\uf900-\ufaff\u{20000}-\u{2a6df}]/u.test(text)) return;
+    if (_language === null && !_s.alphanumeric && !/[\u3000-\u9fff\uf900-\ufaff\u{20000}-\u{2a6df}]/u.test(text)) return;
     _lastReported = source;
     _lastReportedModifiers = modifiers.join();
     const id = ++_nextId;
@@ -2263,8 +2469,8 @@ Issues can be reported at ${this._issueUrl}`;
     const declared = element && element.closest("[lang]");
     return declared ? declared.getAttribute("lang").trim() : "";
   }
-  var _lastX = 0;
-  var _lastY = 0;
+  var _lastX = null;
+  var _lastY = null;
   var _hoverModifiers = [];
   var _hoverFrame = 0;
   var _loggedMove = false;
@@ -2289,6 +2495,7 @@ Issues can be reported at ${this._issueUrl}`;
   }, { passive: true });
   function _pointerLeft() {
     _cancelHoverFrame();
+    _lastX = _lastY = null;
     _lastReported = null;
     if (typeof da !== "undefined") da.emit("pointerLeft", null);
   }
@@ -2296,16 +2503,24 @@ Issues can be reported at ${this._issueUrl}`;
     if (e.relatedTarget === null) _pointerLeft();
   }, { passive: true });
   document.addEventListener("pointercancel", _pointerLeft, { passive: true });
-  document.addEventListener("pointerdown", _cancelHoverFrame, { passive: true });
+  document.addEventListener("pointerdown", (e) => {
+    _cancelHoverFrame();
+    if (e.pointerType !== "mouse") _lastX = _lastY = null;
+  }, { passive: true });
+  function _scanAtLastPosition() {
+    if (_lastX === null) return;
+    _scanAt(_lastX, _lastY, "hover", []);
+  }
   document.addEventListener("visibilitychange", () => {
     if (!_s.scanWithoutMouseMove) return;
-    if (document.visibilityState === "visible") _scanAt(_lastX, _lastY, "hover", []);
+    if (document.visibilityState === "visible") _scanAtLastPosition();
   });
   window.addEventListener("focus", () => {
-    if (_s.scanWithoutMouseMove) _scanAt(_lastX, _lastY, "hover", []);
+    if (_s.scanWithoutMouseMove) _scanAtLastPosition();
   });
   document.addEventListener("pointerup", (e) => {
+    if (!e.isPrimary) return;
     if (typeof da !== "undefined") da.log("debug", "input", "pointerup received");
-    _scanAt(e.clientX, e.clientY, e.pointerType === "mouse" ? "mouseClick" : "tap", _modifiersOf(e));
+    _scanAt(e.clientX, e.clientY, e.pointerType === "mouse" ? "mouseClick" : "tap", _modifiersOf(e), false, e.pointerType);
   }, { passive: true });
 })();

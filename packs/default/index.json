@@ -7,7 +7,7 @@
     {
       "id": "da.default.text-selection",
       "name": "Text Selection",
-      "version": "0.2.1-yomitan.26.10.22.0",
+      "version": "0.2.1-yomitan.26.11.25.0",
       "runtime": "webview",
       "family": "browserPlugin",
       "needs": {
